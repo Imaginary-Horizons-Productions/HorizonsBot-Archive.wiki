@@ -22,38 +22,32 @@ Leave an opt-in channel or club
 Petition for a topic
 #### topic-name
 The topic channel to petition for
-### kick
-(moderator) Remove mentioned users from a topic or club channel
-#### target
-The user to remove from the topic or club
-#### ban
-Prevent the user from rejoining?
-### delete
-(moderator) Delete a topic or club channel on a delay
-#### delay
-Number of hours to delay deleting the channel
-### pin-list
-(moderator) Pin the list message for topics or clubs in this channel
-#### list-type
-Pin the list message for topics or clubs in this channel
 ### roll
 Roll dice
 #### dice
-The number and type of dice, user #d# format
+The number and type of dice using #d# format
 #### display
 Choose output display options
 #### label
 Text label for the roll
 ### timestamp
 Calculate the unix timestamp for a moment in time, which Discord displays with timezones applied
-#### days-from-now
-How many days from now for the timestamp
-#### hours-from-now
-How many hours from now for the timestamp
-#### minutes-from-now
-How many minutes from now for the timestamp
-#### seconds-from-now
-How many seconds from now for the timestamp
+#### start
+The timestamp to start from (default: now)
+#### days-from-start
+How many days from the start for the timestamp
+#### hours-from-start
+How many hours from the start for the timestamp
+#### minutes-from-start
+How many minutes from the start for the timestamp
+#### seconds-from-start
+How many seconds from the start for the timestamp
+### at-channel
+Send a ping to the current channel
+#### message
+The text to go with the notification
+#### type
+Who to notify with the message
 ## Custom Message Embeds
 To get a message's id, enable developer mode (User Settings > Appearance > Developer Mode), then right-click the message and select "Copy ID".
 ### embed-create
@@ -150,6 +144,8 @@ The new topic
 The petition to close
 ## Club Commands
 Commands for managing club text and voice channels.
+### club-instructions
+Get the up-to-date club setup instructions
 ### club-invite
 Send the user (default: self) an invite to the club by channel mention, or by sending from club
 #### club-id
@@ -173,9 +169,15 @@ The maximum number of members for the club
 #### color
 The color of the details embed
 ### club-next-meeting
-Set the club's next meeting by timestamp (use /timestamp to calculate)
-#### timestamp
-The timestamp for the next meeting (use <t:seconds> format)
+Set the club's next meeting
+#### days-from-now
+How many days from now for the next meeting
+#### hours-from-now
+How many hours from now for the next meeting
+#### minutes-from-now
+How many minutes from now for the next meeting
+#### seconds-from-now
+How many seconds from now for the next meeting
 ### club-set-repeat
 Set how frequently club meetings repeat, this will set the next meetings automatically
 #### count
@@ -193,7 +195,7 @@ The url to the image to set for the club
 #### user
 The user to promote to club leader
 ## Moderation Commands
-Commands for managing HorizonsBot's list of moderators.
+Commands for moderators.
 ### mod-promote
 (moderator) Add a Moderator to HorizonsBot's list and give them the role
 #### promotee
@@ -202,3 +204,21 @@ The user to promote to moderator
 (moderator) Remove a Moderator from HorizonsBot's list and remove the role
 #### demotee
 The user to demote from moderator
+### pin-list
+(moderator) Pin the list message for topics or clubs in this channel
+#### list-type
+Pin the list message for topics or clubs in this channel
+### kick
+(moderator) Remove mentioned users from a topic or club channel
+#### target
+The user to remove from the topic or club
+#### ban
+Prevent the user from rejoining?
+### delete
+(moderator) Delete a topic or club channel on a delay
+#### delay
+Number of hours to delay deleting the channel
+### no-ats
+Toggles whether the user can use /at-channel
+#### user
+The user to prevent/allow the use of /at-channel
